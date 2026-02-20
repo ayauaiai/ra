@@ -142,11 +142,7 @@
 <body>
     <audio id="music" src="stu.mp3"></audio>
 
-<script>
-document.addEventListener("click", function() {
-  document.getElementById("music").play();
-}, { once: true });
-</script>
+
     
     <div class="container" id="mainContainer">
         <div class="gif-container">
@@ -169,6 +165,7 @@ document.addEventListener("click", function() {
     </div>
 
     <script>
+        const music = document.getElementById("music");
         let noCount = 0;
         let yesSize = 16;
         
@@ -220,10 +217,15 @@ document.addEventListener("click", function() {
         });
         
         yesBtn.addEventListener('click', function(e) {
+            music.play();
+            music.loop = true;
+            music.volume = 0.7;
             e.preventDefault();
             mainContainer.style.display = 'none';
             successScreen.style.display = 'block';
-            
+            document.body.style.background = 
+            "linear-gradient(135deg, #0f2027, #203a43, #2c5364)";
+             document.body.style.color = "white";
             if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
             
             // Жүрек анимациясы
@@ -241,4 +243,5 @@ document.addEventListener("click", function() {
     </script>
 </body>
 </html>
+
 
